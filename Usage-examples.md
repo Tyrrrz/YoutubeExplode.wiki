@@ -18,7 +18,7 @@ using (var client = new YoutubeClient())
 
 ## Download media stream
 
-Shows how to download a video
+Shows how to download a video.
 
 ````c#
 using (var client = new YoutubeClient())
@@ -28,7 +28,10 @@ using (var client = new YoutubeClient())
 
     // Select a media stream with the highest quality that has both audio and video
     // (adaptive streams have either video or audio, while non-adaptive have both)
-    var streamInfo = videoInfo.Streams.Where(s => s.HasVideo && s.HasAudio).OrderBy(s => s.Quality).Last();
+    var streamInfo = videoInfo.Streams
+             .Where(s => s.HasVideo && s.HasAudio)
+             .OrderBy(s => s.Quality)
+             .Last();
 
     // Download it to file
     string fileName = $"{videoInfo.Id}_{streamInfo.Quality}.{streamInfo.FileExtension}";
