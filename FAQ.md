@@ -1,4 +1,4 @@
-## Q: How do I use this library
+## Q: How do I use this library?
 
 A: Check out the [usage examples](https://github.com/Tyrrrz/YoutubeExplode/wiki/Usage-examples)
 
