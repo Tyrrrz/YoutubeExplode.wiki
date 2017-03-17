@@ -13,3 +13,7 @@ A: Youtube media streams come in three forms: ones that have both video and audi
 ## Q: I'm trying to download a video but it doesn't have sound, what gives?
 
 A: Some media streams have both video and audio, while some only have either of the two. See previous question for a more detailed answer.
+
+## Q: What kind of metadata does YoutubeExplode retrieve?
+
+A: Check out the properties in model classes: [VideoInfo](https://github.com/Tyrrrz/YoutubeExplode/blob/master/YoutubeExplode/Models/VideoInfo.cs), [UserInfo](https://github.com/Tyrrrz/YoutubeExplode/blob/master/YoutubeExplode/Models/UserInfo.cs), [PlaylistInfo](https://github.com/Tyrrrz/YoutubeExplode/blob/master/YoutubeExplode/Models/PlaylistInfo.cs), [MediaStreamInfo](https://github.com/Tyrrrz/YoutubeExplode/blob/master/YoutubeExplode/Models/MediaStreamInfo.cs), [ClosedCaptionTrackInfo](https://github.com/Tyrrrz/YoutubeExplode/blob/master/YoutubeExplode/Models/ClosedCaptionTrackInfo.cs) and [others](https://github.com/Tyrrrz/YoutubeExplode/tree/master/YoutubeExplode/Models)
