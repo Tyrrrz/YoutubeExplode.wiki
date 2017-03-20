@@ -41,6 +41,14 @@ using (var client = new YoutubeClient())
 }
 ````
 
+If your application targets .NET Framework 4.5 you can also use an extension method to quickly download a stream to file:
+
+````c#
+    // Download it to file
+    string fileName = $"{videoInfo.Id}_{streamInfo.Quality}.{streamInfo.FileExtension}";
+    await client.DownloadMediaStreamAsync(streamInfo, fileName);
+````
+
 ## Check if a video exists
 
 Shows how to check if a video exists before attempting to get video info.
@@ -112,4 +120,12 @@ using (var client = new YoutubeClient())
         Console.WriteLine("This video doesn't have closed captions in French");
     }
 }
+````
+
+If your application targets .NET Framework 4.5 you can also use an extension method to quickly download a closed caption track as an [SRT](https://en.wikipedia.org/wiki/SubRip) file:
+
+````c#
+    // Download it to file
+    string fileName = $"{videoInfo.Id}.{captionTrackInfo.Culture.EnglishName}.{streamInfo.FileExtension}";
+    await client.DownloadClosedCaptionTrackAsync(captionTrackInfo, fileName);
 ````
