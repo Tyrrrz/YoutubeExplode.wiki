@@ -49,6 +49,8 @@ If your application targets .NET Framework 4.5 you can also use an extension met
     await client.DownloadMediaStreamAsync(streamInfo, fileName);
 ````
 
+There are also overloads that add support for progress reporting and cancellation tokens.
+
 ## Check if a video exists
 
 Shows how to check if a video exists before attempting to get video info.
@@ -129,3 +131,5 @@ If your application targets .NET Framework 4.5 you can also use an extension met
     string fileName = $"{videoInfo.Id}.{captionTrackInfo.Culture.EnglishName}.{streamInfo.FileExtension}";
     await client.DownloadClosedCaptionTrackAsync(captionTrackInfo, fileName);
 ````
+
+There are also overloads that add support for progress reporting and cancellation tokens.
