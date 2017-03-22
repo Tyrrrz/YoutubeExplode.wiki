@@ -37,7 +37,7 @@ using (var client = new YoutubeClient())
     // Download it to file
     string fileName = $"{videoInfo.Id}.{streamInfo.Quality}.{streamInfo.FileExtension}";
     using (var input = await client.GetMediaStreamAsync(streamInfo))
-    using (var output = File.CreateNew(fileName))
+    using (var output = File.Create(fileName))
         await input.CopyToAsync(output);
 }
 ````
