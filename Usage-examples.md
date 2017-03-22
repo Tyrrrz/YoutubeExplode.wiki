@@ -131,7 +131,7 @@ If your application targets .NET Framework 4.5 you can also use an extension met
 
 ````c#
 // Download it to file
-string fileName = $"{videoInfo.Id}.{captionTrackInfo.Culture.EnglishName}.{streamInfo.FileExtension}";
+string fileName = $"{videoInfo.Id}.{captionTrackInfo.Culture.EnglishName}.srt";
 await client.DownloadClosedCaptionTrackAsync(captionTrackInfo, fileName);
 ````
 
