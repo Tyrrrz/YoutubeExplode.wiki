@@ -1,4 +1,4 @@
-You can see some typical usage examples on this page. Consider also checking out the [Console](https://github.com/Tyrrrz/YoutubeExplode/tree/master/YoutubeExplodeDemoConsole) and [WPF](https://github.com/Tyrrrz/YoutubeExplode/tree/master/YoutubeExplodeDemoWpf) demos.
+You can see some typical usage examples on this page. Consider also checking out the [Console](https://github.com/Tyrrrz/YoutubeExplode/tree/master/DemoConsole) and [WPF](https://github.com/Tyrrrz/YoutubeExplode/tree/master/DemoWpf) demos.
 
 ## Get video info
 
@@ -11,8 +11,9 @@ using (var client = new YoutubeClient())
     var videoInfo = await client.GetVideoInfoAsync("video_id_goes_here");
 
     // Print some of it to console
-    Console.WriteLine($"This video is titled <{videoInfo.Title}>");
-    Console.WriteLine($"It was uploaded by {videoInfo.Author} and gained {videoInfo.ViewCount} views");
+    Console.WriteLine($"This video is titled {videoInfo.Title}");
+    Console.WriteLine($"Uploaded by {videoInfo.Author}");
+    Console.WriteLine($"Watched {videoInfo.ViewCount:N0} times");
 }
 ````
 
@@ -34,7 +35,7 @@ using (var client = new YoutubeClient())
              .Last();
 
     // Download it to file
-    string fileName = $"{videoInfo.Id}_{streamInfo.Quality}.{streamInfo.FileExtension}";
+    string fileName = $"{videoInfo.Id}.{streamInfo.Quality}.{streamInfo.FileExtension}";
     using (var input = await client.GetMediaStreamAsync(streamInfo))
     using (var output = File.CreateNew(fileName))
         await input.CopyToAsync(output);
@@ -44,16 +45,16 @@ using (var client = new YoutubeClient())
 If your application targets .NET Framework 4.5 you can also use an extension method to quickly download a stream to file:
 
 ````c#
-    // Download it to file
-    string fileName = $"{videoInfo.Id}_{streamInfo.Quality}.{streamInfo.FileExtension}";
-    await client.DownloadMediaStreamAsync(streamInfo, fileName);
+// Download it to file
+string fileName = $"{videoInfo.Id}.{streamInfo.Quality}.{streamInfo.FileExtension}";
+await client.DownloadMediaStreamAsync(streamInfo, fileName);
 ````
 
 There are also overloads that add support for progress reporting and cancellation tokens.
 
 ## Check if a video exists
 
-Shows how to check if a video exists before attempting to get video info.
+Shows how to check if a video exists.
 
 ````c#
 using (var client = new YoutubeClient())
@@ -64,8 +65,7 @@ using (var client = new YoutubeClient())
     // Proceed
     if (exists)
     {
-        var videoInfo = await client.GetVideoInfoAsync("video_id_goes_here");
-        ... 
+        Console.WriteLine("This video exists");
     }
     else
     {
@@ -74,9 +74,9 @@ using (var client = new YoutubeClient())
 }
 ````
 
-## Get info for all videos in a playlist
+## Get info for videos in a playlist
 
-Shows how to get video info for all videos in a playlist.
+Shows how to get video info for first 10 videos in a playlist.
 
 ````c#
 using (var client = new YoutubeClient())
@@ -84,9 +84,12 @@ using (var client = new YoutubeClient())
     // Get playlist info
     var playlistInfo = await client.GetPlaylistInfoAsync("playlist_id_goes_here");
 
+    // Get the ids of the first 10 videos
+    var videoIds = playlistInfo.VideoIds.Take(10);
+
     // For each id, request video info and add to list
     var list = new List<VideoInfo>();
-    foreach (string videoId in playlistInfo.VideoIds)
+    foreach (string videoId in videoIds)
     {
         var videoInfo = await client.GetVideoInfoAsync(videoId);
         list.Add(videoInfo);
@@ -127,9 +130,9 @@ using (var client = new YoutubeClient())
 If your application targets .NET Framework 4.5 you can also use an extension method to quickly download a closed caption track as an [SRT](https://en.wikipedia.org/wiki/SubRip) file:
 
 ````c#
-    // Download it to file
-    string fileName = $"{videoInfo.Id}.{captionTrackInfo.Culture.EnglishName}.{streamInfo.FileExtension}";
-    await client.DownloadClosedCaptionTrackAsync(captionTrackInfo, fileName);
+// Download it to file
+string fileName = $"{videoInfo.Id}.{captionTrackInfo.Culture.EnglishName}.{streamInfo.FileExtension}";
+await client.DownloadClosedCaptionTrackAsync(captionTrackInfo, fileName);
 ````
 
 There are also overloads that add support for progress reporting and cancellation tokens.
