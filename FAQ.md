@@ -2,17 +2,19 @@
 
 A: Check out the [usage examples](https://github.com/Tyrrrz/YoutubeExplode/wiki/Usage-examples)
 
-## Q: Does this work with .NET Core? How about UWP? What about Mono?
+## Q: Does this work on .NET Core/UWP/Mono/Xamarin?
 
 A: This library targets .NET Standard 1.1 and supports all corresponding platforms. Use [this table](https://github.com/dotnet/standard/blob/master/docs/versions.md) for reference.
 
-## Q: What's the difference between different adaptive modes?
+## Q: I'm trying to download a video but it doesn't have sound, why does it happen?
 
-A: Youtube media streams come in three forms: ones that have both video and audio (mixed, adaptive mode is none), ones that have only video (adaptive mode is video) and ones that have only audio (adaptive mode is audio). When you play a video on Youtube, typically what you get is two media streams playing simultaneously - one for video and one for audio. Adaptive streams offer a much broader range of qualities, but they need a separate tool/library (like ffmpeg) to combine them into one file.
+A: Some media streams have both video and audio, while some only have either of the two. To determine what's inside of the stream - inspect the `ContentType` property.
 
-## Q: I'm trying to download a video but it doesn't have sound, what gives?
+## Q: What's the difference between different content types?
 
-A: Some media streams have both video and audio, while some only have either of the two. See previous question for a more detailed answer.
+A: Youtube media streams come in three forms: ones that have both video and audio (mixed content), ones that have only video (content is video) and ones that have only audio (content is audio). When you play a video on Youtube, typically what actually happens is that your browser is playing two media streams simultaneously - one for video and one for audio. Non-mixed streams offer a much broader range of qualities, but they need a separate tool/library (like [ffmpeg](https://ffmpeg.org/)) to combine them into one file.
+
+[Example of muxing two videos into one using ffmpeg.](https://superuser.com/questions/277642/how-to-merge-audio-and-video-file-in-ffmpeg)
 
 ## Q: What kind of metadata does YoutubeExplode retrieve?
 
