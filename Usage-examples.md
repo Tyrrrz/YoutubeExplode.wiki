@@ -12,7 +12,7 @@ using (var client = new YoutubeClient())
 
     // Print some of it to console
     Console.WriteLine($"This video is titled {videoInfo.Title}");
-    Console.WriteLine($"Uploaded by {videoInfo.Author}");
+    Console.WriteLine($"Uploaded by {videoInfo.Author.DisplayName}");
     Console.WriteLine($"Watched {videoInfo.ViewCount:N0} times");
 }
 ````
@@ -27,10 +27,10 @@ using (var client = new YoutubeClient())
     // Get video info
     var videoInfo = await client.GetVideoInfoAsync("video_id_goes_here");
 
-    // Select a media stream with the highest quality that has both audio and video
+    // Select the highest quality media stream that has both audio and video
     // (some streams have either video or audio, while some have both)
     var streamInfo = videoInfo.Streams
-             .Where(s => s.HasVideo && s.HasAudio)
+             .Where(s => s.ContainsVideo && s.ContainsAudio)
              .OrderBy(s => s.Quality)
              .Last();
 
@@ -54,7 +54,7 @@ There are also overloads that add support for progress reporting and cancellatio
 
 ## Check if a video exists
 
-Shows how to check if a video exists.
+Shows how to check if a video exists. If you don't need the actual metadata, this performs much faster than `GetVideoInfoAsync` in a try/catch block.
 
 ````c#
 using (var client = new YoutubeClient())
@@ -117,7 +117,7 @@ using (var client = new YoutubeClient())
         var captionTrack = await client.GetClosedCaptionTrackAsync(captionTrackInfo);
         
         // Print what it says at 1 minute 30 seconds
-        var caption = captionTrack.GetByOffset(TimeSpan.FromSeconds(90));
+        var caption = captionTrack.GetByTime(TimeSpan.FromSeconds(90));
         Console.WriteLine($"On 1:30 it goes: {caption.Text}");
     }
     else
