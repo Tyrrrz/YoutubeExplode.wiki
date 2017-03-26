@@ -28,7 +28,7 @@ using (var client = new YoutubeClient())
     var videoInfo = await client.GetVideoInfoAsync("video_id_goes_here");
 
     // Select a media stream with the highest quality that has both audio and video
-    // (adaptive streams have either video or audio, while non-adaptive have both)
+    // (some streams have either video or audio, while some have both)
     var streamInfo = videoInfo.Streams
              .Where(s => s.HasVideo && s.HasAudio)
              .OrderBy(s => s.Quality)
