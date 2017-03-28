@@ -62,9 +62,9 @@ bool exists = await client.CheckVideoExistsAsync("video_id_goes_here");
 
 // Proceed
 if (exists)
-    Console.WriteLine("This video exists");
+    Console.WriteLine("Video exists");
 else
-    Console.WriteLine("Sorry, that video does not exist");
+    Console.WriteLine("Video unavailable");
 ````
 
 ## Get info for videos in a playlist
