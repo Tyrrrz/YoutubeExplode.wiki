@@ -5,16 +5,15 @@ You can see some typical usage examples on this page. Consider also checking out
 Shows how to get basic information on a video by its ID.
 
 ````c#
-using (var client = new YoutubeClient())
-{
-    // Get video info
-    var videoInfo = await client.GetVideoInfoAsync("video_id_goes_here");
+var client = new YoutubeClient();
 
-    // Print some of it to console
-    Console.WriteLine($"This video is titled {videoInfo.Title}");
-    Console.WriteLine($"Uploaded by {videoInfo.Author.DisplayName}");
-    Console.WriteLine($"Watched {videoInfo.ViewCount:N0} times");
-}
+// Get video info
+var videoInfo = await client.GetVideoInfoAsync("video_id_goes_here");
+
+// Print some of it to console
+Console.WriteLine($"This video is titled {videoInfo.Title}");
+Console.WriteLine($"Uploaded by {videoInfo.Author.DisplayName}");
+Console.WriteLine($"Watched {videoInfo.ViewCount:N0} times");
 ````
 
 ## Download media stream
@@ -22,24 +21,23 @@ using (var client = new YoutubeClient())
 Shows how to download a video, using the highest quality stream that has both audio and video tracks.
 
 ````c#
-using (var client = new YoutubeClient())
-{
-    // Get video info
-    var videoInfo = await client.GetVideoInfoAsync("video_id_goes_here");
+var client = new YoutubeClient();
 
-    // Select the highest quality media stream that has both audio and video
-    // (some streams have either video or audio, while some have both)
-    var streamInfo = videoInfo.Streams
-             .Where(s => s.ContainsVideo && s.ContainsAudio)
-             .OrderBy(s => s.Quality)
-             .Last();
+// Get video info
+var videoInfo = await client.GetVideoInfoAsync("video_id_goes_here");
 
-    // Download it to file
-    string fileName = $"{videoInfo.Id}.{streamInfo.Quality}.{streamInfo.FileExtension}";
-    using (var input = await client.GetMediaStreamAsync(streamInfo))
-    using (var output = File.Create(fileName))
-        await input.CopyToAsync(output);
-}
+// Select the highest quality media stream that has both audio and video
+// (some streams have either video or audio, while some have both)
+var streamInfo = videoInfo.Streams
+         .Where(s => s.ContainsVideo && s.ContainsAudio)
+         .OrderBy(s => s.Quality)
+         .Last();
+
+// Download it to file
+string fileName = $"{videoInfo.Id}.{streamInfo.Quality}.{streamInfo.FileExtension}";
+using (var input = await client.GetMediaStreamAsync(streamInfo))
+using (var output = File.Create(fileName))
+    await input.CopyToAsync(output);
 ````
 
 If your application targets .NET Framework 4.5 you can also use an extension method to quickly download a stream to file:
@@ -57,21 +55,16 @@ There are also overloads that add support for progress reporting and cancellatio
 Shows how to check if a video exists. If you don't need the actual metadata, this performs much faster than `GetVideoInfoAsync` in a try/catch block.
 
 ````c#
-using (var client = new YoutubeClient())
-{
-    // Check if video exists
-    bool exists = await client.CheckVideoExistsAsync("video_id_goes_here");
+var client = new YoutubeClient();
 
-    // Proceed
-    if (exists)
-    {
-        Console.WriteLine("This video exists");
-    }
-    else
-    {
-        Console.WriteLine("Sorry, that video does not exist");
-    }
-}
+// Check if video exists
+bool exists = await client.CheckVideoExistsAsync("video_id_goes_here");
+
+// Proceed
+if (exists)
+    Console.WriteLine("This video exists");
+else
+    Console.WriteLine("Sorry, that video does not exist");
 ````
 
 ## Get info for videos in a playlist
@@ -79,21 +72,20 @@ using (var client = new YoutubeClient())
 Shows how to get video info for first 10 videos in a playlist.
 
 ````c#
-using (var client = new YoutubeClient())
+var client = new YoutubeClient();
+
+// Get playlist info
+var playlistInfo = await client.GetPlaylistInfoAsync("playlist_id_goes_here");
+
+// Get the ids of the first 10 videos
+var videoIds = playlistInfo.VideoIds.Take(10);
+
+// For each id, request video info and add to list
+var list = new List<VideoInfo>();
+foreach (string videoId in videoIds)
 {
-    // Get playlist info
-    var playlistInfo = await client.GetPlaylistInfoAsync("playlist_id_goes_here");
-
-    // Get the ids of the first 10 videos
-    var videoIds = playlistInfo.VideoIds.Take(10);
-
-    // For each id, request video info and add to list
-    var list = new List<VideoInfo>();
-    foreach (string videoId in videoIds)
-    {
-        var videoInfo = await client.GetVideoInfoAsync(videoId);
-        list.Add(videoInfo);
-    }
+    var videoInfo = await client.GetVideoInfoAsync(videoId);
+    list.Add(videoInfo);
 }
 ````
 
@@ -102,28 +94,27 @@ using (var client = new YoutubeClient())
 Shows how to download a closed caption track in a specific language.
 
 ````c#
-using (var client = new YoutubeClient())
+var client = new YoutubeClient();
+
+// Get video info
+var videoInfo = await client.GetVideoInfoAsync("video_id_goes_here");
+
+// Find the caption track in French that is not autogenerated (but made by a user)
+var captionTrackInfo = videoInfo.ClosedCaptions
+               .FirstOrDefault(c => c.Culture.Name == "fr" && !c.IsAutoGenerated);
+
+if (captionTrackInfo != null)
 {
-    // Get video info
-    var videoInfo = await client.GetVideoInfoAsync("video_id_goes_here");
-
-    // Find the caption track in French that is not autogenerated (but made by a user)
-    var captionTrackInfo = videoInfo.ClosedCaptions
-                   .FirstOrDefault(c => c.Culture.Name == "fr" && !c.IsAutoGenerated);
-
-    if (captionTrackInfo != null)
-    {
-        // Download the caption track
-        var captionTrack = await client.GetClosedCaptionTrackAsync(captionTrackInfo);
+    // Download the caption track
+    var captionTrack = await client.GetClosedCaptionTrackAsync(captionTrackInfo);
         
-        // Print what it says at 1 minute 30 seconds
-        var caption = captionTrack.GetByTime(TimeSpan.FromSeconds(90));
-        Console.WriteLine($"On 1:30 it goes: {caption.Text}");
-    }
-    else
-    {
-        Console.WriteLine("This video doesn't have closed captions in French");
-    }
+    // Print what it says at 1 minute 30 seconds
+    var caption = captionTrack.GetByTime(TimeSpan.FromSeconds(90));
+    Console.WriteLine($"On 1:30 it goes: {caption.Text}");
+}
+else
+{
+    Console.WriteLine("This video doesn't have closed captions in French");
 }
 ````
 
