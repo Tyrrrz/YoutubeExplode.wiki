@@ -18,7 +18,7 @@ Console.WriteLine($"Watched {videoInfo.ViewCount:N0} times");
 
 ## Download media stream
 
-Shows how to download a video, using the highest quality stream that has both audio and video tracks.
+Shows how to download a video, using the highest quality mixed stream.
 
 ````c#
 var client = new YoutubeClient();
@@ -26,33 +26,29 @@ var client = new YoutubeClient();
 // Get video info
 var videoInfo = await client.GetVideoInfoAsync("video_id_goes_here");
 
-// Select the highest quality media stream that has both audio and video
-// (some streams have either video or audio, while some have both)
-var streamInfo = videoInfo.Streams
-         .Where(s => s.ContainsVideo && s.ContainsAudio)
-         .OrderBy(s => s.Quality)
-         .Last();
+// Select the highest quality mixed stream
+var streamInfo = videoInfo.MixedStreams.OrderBy(s => s.VideoQuality).Last();
 
 // Download it to file
-string fileName = $"{videoInfo.Id}.{streamInfo.Quality}.{streamInfo.FileExtension}";
+string fileExtension = streamInfo.Container.GetFileExtension();
+string fileName = $"{videoInfo.Id}.{streamInfo.VideoQuality}.{fileExtension}";
 using (var input = await client.GetMediaStreamAsync(streamInfo))
 using (var output = File.Create(fileName))
     await input.CopyToAsync(output);
 ````
 
-If your application targets .NET Framework 4.5 you can also use an extension method to quickly download a stream to file:
+If your application targets .NET Framework 4.5+ you can also use platform specific API to download stream to file with optional progress reporting and cancellation:
 
 ````c#
 // Download it to file
-string fileName = $"{videoInfo.Id}.{streamInfo.Quality}.{streamInfo.FileExtension}";
+string fileExtension = streamInfo.Container.GetFileExtension();
+string fileName = $"{videoInfo.Id}.{streamInfo.VideoQuality}.{fileExtension}";
 await client.DownloadMediaStreamAsync(streamInfo, fileName);
 ````
 
-There are also overloads that add support for progress reporting and cancellation tokens.
-
 ## Check if a video exists
 
-Shows how to check if a video exists. If you don't need the actual metadata, this performs much faster than `GetVideoInfoAsync` in a try/catch block.
+Shows how to check if a video exists. This method completes a lot faster than using `GetVideoInfoAsync` in an try/catch block.
 
 ````c#
 var client = new YoutubeClient();
@@ -64,12 +60,12 @@ bool exists = await client.CheckVideoExistsAsync("video_id_goes_here");
 if (exists)
     Console.WriteLine("Video exists");
 else
-    Console.WriteLine("Video unavailable");
+    Console.WriteLine("Video does not exist");
 ````
 
 ## Get info for videos in a playlist
 
-Shows how to get video info for first 10 videos in a playlist.
+Shows how to get playlist info and then get video info for first 10 videos in a playlist.
 
 ````c#
 var client = new YoutubeClient();
@@ -118,12 +114,10 @@ else
 }
 ````
 
-If your application targets .NET Framework 4.5 you can also use an extension method to quickly download a closed caption track as an [SRT](https://en.wikipedia.org/wiki/SubRip) file:
+If your application targets .NET Framework 4.5+ you can also use platform specific API to download closed caption tracks as [SRT](https://en.wikipedia.org/wiki/SubRip) files with optional support for progress reporting and cancellation:
 
 ````c#
 // Download it to file
 string fileName = $"{videoInfo.Id}.{captionTrackInfo.Culture.EnglishName}.srt";
 await client.DownloadClosedCaptionTrackAsync(captionTrackInfo, fileName);
 ````
-
-There are also overloads that add support for progress reporting and cancellation tokens.
