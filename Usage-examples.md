@@ -18,7 +18,7 @@ Console.WriteLine($"Watched {videoInfo.ViewCount:N0} times");
 
 ## Download media stream
 
-Shows how to download a video, using the highest quality mixed stream.
+Shows how to download a video using its highest quality mixed stream. Alternatively you can also download separated audio and video streams by accessing the `AudioStreams` and `VideoStreams` collections instead of `MixedStreams`.
 
 ````c#
 var client = new YoutubeClient();
