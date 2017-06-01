@@ -37,7 +37,7 @@ using (var output = File.Create(fileName))
     await input.CopyToAsync(output);
 ````
 
-If your application targets .NET Framework 4.5+ you can also use platform specific API to download stream to file with optional progress reporting and cancellation:
+If your application targets .NET Framework 4.5+ or .NET Core 1.0+ you can also download a stream to file with optional progress reporting and cancellation:
 
 ````c#
 // Download it to file
@@ -114,7 +114,7 @@ else
 }
 ````
 
-If your application targets .NET Framework 4.5+ you can also use platform specific API to download closed caption tracks as [SRT](https://en.wikipedia.org/wiki/SubRip) files with optional support for progress reporting and cancellation:
+If your application targets .NET Framework 4.5+ or .NET Core 1.0+ you can also download a closed caption track as [SRT](https://en.wikipedia.org/wiki/SubRip) file with optional support for progress reporting and cancellation:
 
 ````c#
 // Download it to file
