@@ -12,7 +12,7 @@ var videoInfo = await client.GetVideoInfoAsync("video_id_goes_here");
 
 // Print some of it to console
 Console.WriteLine($"This video is titled {videoInfo.Title}");
-Console.WriteLine($"Uploaded by {videoInfo.Author.DisplayName}");
+Console.WriteLine($"Uploaded by {videoInfo.Author.Title}");
 Console.WriteLine($"Watched {videoInfo.ViewCount:N0} times");
 ````
 
@@ -27,6 +27,7 @@ var client = new YoutubeClient();
 var videoInfo = await client.GetVideoInfoAsync("video_id_goes_here");
 
 // Select the highest quality mixed stream
+// (can also use VideoStreams or AudioStreams, if needed)
 var streamInfo = videoInfo.MixedStreams.OrderBy(s => s.VideoQuality).Last();
 
 // Download it to file
@@ -63,9 +64,9 @@ else
     Console.WriteLine("Video does not exist");
 ````
 
-## Get info for videos in a playlist
+## Get videos in a playlist
 
-Shows how to get playlist info and then get video info for first 10 videos in a playlist.
+Shows how to get playlist info, find the video with the most views, and then get full video info for it.
 
 ````c#
 var client = new YoutubeClient();
@@ -73,16 +74,13 @@ var client = new YoutubeClient();
 // Get playlist info
 var playlistInfo = await client.GetPlaylistInfoAsync("playlist_id_goes_here");
 
-// Get the ids of the first 10 videos
-var videoIds = playlistInfo.VideoIds.Take(10);
+// Get the video with the most views
+// (this is only a snippet, not a full VideoInfo)
+var videoInfoSnippet = playlistInfo.Videos.OrderBy(v => v.ViewCount).Last();
 
-// For each id, request video info and add to list
-var list = new List<VideoInfo>();
-foreach (string videoId in videoIds)
-{
-    var videoInfo = await client.GetVideoInfoAsync(videoId);
-    list.Add(videoInfo);
-}
+// The video info snippet contains some data already, but we may still need to
+// use GetVideoInfoAsync in order to get things like media streams, etc
+var videoInfo = await client.GetVideoInfoAsync(videoInfoSnippet.Id);
 ````
 
 ## Download closed caption track
