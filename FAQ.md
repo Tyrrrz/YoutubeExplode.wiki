@@ -11,3 +11,7 @@ A: This library targets .NET Standard 1.1 and supports all corresponding platfor
 A: Until some long time ago, Youtube used to deliver content using mixed streams, which contained both audio and video tracks. Nowadays, in order to save bandwidth and offer broader range of qualities, they provide content by playing two separate streams simultaneously, one for audio and one for video. If you want to mix adaptive streams into one file - you can do so by using external tools such as [ffmpeg](https://ffmpeg.org).
 
 Here's an example project that uses YoutubeExplode and ffmpeg to download music from Youtube: https://github.com/Tyrrrz/YoutubeMusicDownloader
+
+## Q: Are mixed streams limited at 720p quality?
+
+A: Yes, mixed streams only go up to 720p/30fps in quality.
