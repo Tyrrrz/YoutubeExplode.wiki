@@ -26,7 +26,7 @@ var client = new YoutubeClient();
 // Get video info
 var video = await client.GetVideoAsync("video_id_goes_here");
 
-// Select the highest quality mixed stream
+// Select the highest quality muxed stream
 // (can also use VideoStreamInfos or AudioStreamInfos, if needed)
 var streamInfo = video.MuxedStreamInfos.OrderByDescending(s => s.VideoQuality).First();
 
