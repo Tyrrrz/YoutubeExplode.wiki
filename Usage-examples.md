@@ -88,7 +88,7 @@ var trackInfo = video.ClosedCaptionTrackInfos
 
 if (trackInfo != null)
 {
-    // Download the caption track
+    // Get the caption track
     var track = await client.GetClosedCaptionTrackAsync(trackInfo);
         
     // Print what it says at 1 minute 30 seconds
