@@ -38,7 +38,7 @@ await client.DownloadMediaStreamAsync(streamInfo, fileName);
 
 ## Check if a video exists
 
-Shows how to check if a video exists. This method completes a lot faster than using `GetVideoAsync` in an try/catch block.
+Shows how to check if a video exists. This method completes a lot faster than using `GetVideoAsync` in a try/catch block.
 
 ````c#
 var client = new YoutubeClient();
