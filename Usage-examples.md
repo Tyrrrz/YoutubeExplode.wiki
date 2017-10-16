@@ -33,17 +33,6 @@ var streamInfo = video.MuxedStreamInfos.OrderByDescending(s => s.VideoQuality).F
 // Download it to file
 var fileExtension = streamInfo.Container.GetFileExtension();
 var fileName = $"{video.Id}.{streamInfo.VideoQuality}.{fileExtension}";
-using (var input = await client.GetMediaStreamAsync(streamInfo))
-using (var output = File.Create(fileName))
-    await input.CopyToAsync(output);
-````
-
-If your application targets .NET Framework 4.5+ or .NET Core 1.0+ you can also download a stream to file with optional progress reporting and cancellation:
-
-````c#
-// Download it to file
-var fileExtension = streamInfo.Container.GetFileExtension();
-var fileName = $"{video.Id}.{streamInfo.VideoQuality}.{fileExtension}";
 await client.DownloadMediaStreamAsync(streamInfo, fileName);
 ````
 
@@ -83,9 +72,9 @@ var playlistVideo = playlist.Videos.OrderByDescending(v => v.ViewCount).First();
 var video = await client.GetVideoAsync(playlistVideo.Id);
 ````
 
-## Download closed caption track
+## Get closed caption track
 
-Shows how to download a closed caption track in a specific language.
+Shows how to get a closed caption track in a specific language and then get a specific caption by time.
 
 ````c#
 var client = new YoutubeClient();
@@ -110,12 +99,4 @@ else
 {
     Console.WriteLine("This video doesn't have closed captions in French");
 }
-````
-
-If your application targets .NET Framework 4.5+ or .NET Core 1.0+ you can also download a closed caption track as [SRT](https://en.wikipedia.org/wiki/SubRip) file with optional support for progress reporting and cancellation:
-
-````c#
-// Download it to file
-var fileName = $"{video.Id}.{trackInfo.Culture.EnglishName}.srt";
-await client.DownloadClosedCaptionTrackAsync(trackInfo, fileName);
 ````
