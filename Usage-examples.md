@@ -13,7 +13,7 @@ var video = await client.GetVideoAsync("video_id_goes_here");
 // Print some of it to console
 Console.WriteLine($"This video is titled {video.Title}");
 Console.WriteLine($"Uploaded by {video.Author.Title}");
-Console.WriteLine($"Watched {video.ViewCount:N0} times");
+Console.WriteLine($"Watched {video.Statistics.ViewCount:N0} times");
 ````
 
 ## Download media stream
@@ -65,7 +65,7 @@ var playlist = await client.GetPlaylistAsync("playlist_id_goes_here");
 
 // Get the video with the most views
 // (this is only a snippet, not a full video info)
-var playlistVideo = playlist.Videos.OrderByDescending(v => v.ViewCount).First();
+var playlistVideo = playlist.Videos.OrderByDescending(v => v.Statistics.ViewCount).First();
 
 // The snippet contains some data already, but we may still need to
 // use GetVideoAsync in order to get things like media streams, etc
